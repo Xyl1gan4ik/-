@@ -136,7 +136,8 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:
 <section class="hero" id="hero" aria-label="Перший екран">
   <div class="hero-media">
     <!-- Своє відео: розкоментуйте рядок нижче і покладіть файл у videos/hero.mp4 -->
-    <video id="hero-video" muted playsinline preload="auto"><source src="videos/hero.mp4" type="videos/hero.mp4"></video>
+        <!-- Відео першого екрана: замініть файл videos/hero.mp4 на своє (MP4, H.264, без звуку) -->
+    <video id="hero-video" autoplay muted playsinline loop preload="auto" poster="img/hero-poster.jpg" aria-hidden="true"><source src="videos/hero.mp4" type="video/mp4"></video>
   </div>
   <div class="hero-top g"><span class="mono">Преміум горілка<br>Україна</span><span class="mono">Тут слоган бренду: коротко про те, що вас об'єднує.</span></div>
   <div class="hero-title g"><h1 id="hero-h1" aria-label="НАЗВА">ЗГРАЯ</h1></div>
