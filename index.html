@@ -1,530 +1,294 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Зграя</title>
-<meta name="claude:search" content="Шаблон односторінкового сайту преміальної горілки українською без бренду. Розділений екран перевірки віку 18+, темний перший екран із назвою, що виростає по літерах, технічний паспорт, маніфест зі словами, що підсвічуються під час прокрутки, горизонтальна прокрутка етапів виробництва, коктейлі, партнерам, FAQ, контакти і банер cookie. Швейцарський типографічний стиль: сірий папір, темно-зелений, великі цифри, тонкі лінії.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Зграя Преміум — українська горілка</title>
+<meta name="description" content="Зграя — преміальна українська горілка. 40% · 0,5 л і 0,7 л · Distilled and bottled in Ukraine.">
+<link rel="canonical" href="https://zgraya.vodka/">
+<link rel="alternate" hreflang="uk" href="https://zgraya.vodka/">
+<link rel="alternate" hreflang="en" href="https://zgraya.vodka/en/">
+<link rel="alternate" hreflang="x-default" href="https://zgraya.vodka/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Зграя Преміум — українська горілка">
+<meta property="og:description" content="Зграя — преміальна українська горілка. 40% · 0,5 л і 0,7 л · Distilled and bottled in Ukraine.">
+<meta property="og:url" content="https://zgraya.vodka/">
+<meta property="og:image" content="https://zgraya.vodka/img/hero.jpg">
+<meta property="og:locale" content="uk_UA">
+<link rel="icon" href="img/emblem.png">
+<script>try{if(sessionStorage.getItem('zgraya-age')==='1')document.documentElement.classList.add('age-ok')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Forum&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* Сітка 12 колонок, один гротеск, тонкі лінії, великі цифри. Папір / чорнило / зелений */
-:root{
-  --bg:#E7E7E9;--paper-2:#DCDCDF;--paper:#ecede8;--ink:#0b0f0d;
-  --green-deep:#00330A;--green:#04572B;--green-2:#108036;--green-3:#02AB50;
-  --silver:#B6B9BC;--grey:#6B6F72;--rule:rgba(11,15,13,.22);--rule-l:rgba(236,237,232,.22);
-  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--serif:"Forum",Georgia,serif;
-  --gut:clamp(16px,3vw,40px);--gap:clamp(12px,1.6vw,24px);--ease:cubic-bezier(.22,.8,.12,1);color-scheme:light}
-*,*::before,*::after{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
-h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:.92;text-wrap:balance}
-::selection{background:var(--green-2);color:var(--paper)}:focus-visible{outline:2px solid var(--green-2);outline-offset:3px}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase;line-height:1.5}
-.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-inline:var(--gut)}
-.btn{--b:transparent;--f:var(--ink);--d:var(--ink);--hb:var(--ink);--hf:var(--paper);display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 26px;background:var(--b);color:var(--f);border:1px solid var(--d);border-radius:2px;cursor:pointer;font:600 15px/1.1 var(--sans);letter-spacing:-.01em;white-space:nowrap;transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .2s var(--ease)}
-.btn:hover{background:var(--hb);color:var(--hf);border-color:var(--hb)}.btn:active{transform:scale(.98)}
-.btn svg{width:16px;height:16px;flex:none;transition:transform .35s var(--ease)}.btn:hover svg{transform:translateX(4px)}
-.btn.fill{--b:var(--green);--f:var(--paper);--d:var(--green);--hb:var(--green-2)}
-.btn.on-ink{--f:var(--paper);--d:rgba(236,237,232,.55);--hb:var(--paper);--hf:var(--ink)}
-/* поява під час прокрутки */
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
-.js .rv.in{opacity:1;transform:none}.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
-/* шапка розділу: лінія, що малюється, номер, назва, примітка */
-.sh{padding-top:14px;position:relative;row-gap:28px;align-items:start}
-.sh::before{content:"";position:absolute;left:var(--gut);right:var(--gut);top:0;height:1px;background:currentColor;opacity:.9;transform-origin:left;transform:scaleX(var(--s,1));transition:transform 1.4s var(--ease)}
-.js .sh:not(.in){--s:0}
-.sh .idx{grid-column:1/3}.sh .lbl{grid-column:3/7}.sh .note{grid-column:9/13;text-transform:none;letter-spacing:0;font:15px/1.45 var(--sans);color:var(--grey)}
-.dark .sh .note,.proc .sh .note{color:var(--silver)}
-@media(max-width:760px){.sh .idx{grid-column:1/3}.sh .lbl{grid-column:3/13}.sh .note{grid-column:1/13}}
-@keyframes settle{to{transform:scale(1)}}@keyframes up{to{transform:none}}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('age-ok'))document.documentElement.classList.add('age-ok')}catch(e){}</script>
-</head>
-<body>
-
-<!-- ===== ПЕРЕВІРКА ВІКУ ===== -->
-<style>
-.gate{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:1fr 1fr;transition:visibility 0s 1.1s}
-.gate-l{background:var(--green);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:24px var(--gut) 0;transition:transform 1.1s var(--ease)}
-.gate-r{background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:24px var(--gut) var(--gut);transition:transform 1.1s var(--ease)}
-.gate-top{display:flex;justify-content:space-between}
-.age{font-size:clamp(140px,24vw,420px);font-weight:700;letter-spacing:-.07em;line-height:.74;margin-bottom:-.06em}
-.gate h2{font-size:clamp(34px,4.4vw,64px);margin-bottom:18px}
-.gate p{color:var(--grey);max-width:40ch;margin-bottom:32px}
-.gate-btns{display:flex;gap:10px;flex-wrap:wrap}
-.lang{display:flex;gap:10px}.lang b{border-bottom:1px solid}.lang span{opacity:.45}
-.gate-no{margin-top:18px;color:var(--green-2);font-weight:500}
-.gate.off{visibility:hidden}.gate.off .gate-l{transform:translateY(-100%)}.gate.off .gate-r{transform:translateY(100%)}
-.age-ok .gate{display:none}
-@media(max-width:760px){.gate{grid-template-columns:1fr;grid-template-rows:auto 1fr}.gate-l{min-height:42vh}.age{font-size:clamp(120px,44vw,240px)}}
-</style>
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preload" href="fonts/forum-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=2611272215">
+<link rel="preload" as="image" href="img/hero.jpg"></head>
+<body class="p-home">
+<!-- ===== AGE GATE ===== -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
   <div class="gate-l">
-    <div class="gate-top mono"><span class="brand">ЗГРАЯ</span><span>Преміум горілка</span></div>
+    <div class="gate-top mono"><span>Зграя</span><span>Преміум горілка</span></div>
     <div class="age" aria-hidden="true">18+</div>
   </div>
   <div class="gate-r">
-    <div class="gate-top mono"><span>Перевірка віку</span><span class="lang"><b>UA</b><span>EN</span></span></div>
+    <div class="gate-top mono"><span>Перевірка віку</span><span class="lang mono"><a href="./" hreflang="uk" lang="uk" aria-current="page">UA</a><a href="en/" hreflang="en" lang="en">EN</a></span></div>
     <div>
-      <h2 id="gate-h">Вам виповнилося 18 років?</h2>
+      <h2 id="gate-title">Вам виповнилося 18&nbsp;років?</h2>
       <p>Сайт містить інформацію про алкогольні напої і призначений лише для повнолітніх.</p>
-      <div class="gate-btns"><button class="btn fill" id="gate-yes">Так, мені є 18</button><button class="btn" id="gate-no-btn">Ні</button></div>
-      <p class="gate-no" id="gate-no" hidden>Вибачте, сайт доступний лише особам від 18 років.</p>
+      <div class="gate-btns">
+        <button class="btn fill" id="gate-yes" type="button">Так, мені є 18</button>
+        <button class="btn on-paper" id="gate-no-btn" type="button">Ні</button>
+      </div>
+      <p class="gate-no" id="gate-no" hidden>Повертайтеся, коли виповниться 18.</p>
     </div>
   </div>
 </div>
 
-<!-- ===== НАВІГАЦІЯ ===== -->
-<style>
-.nav{position:fixed;inset:0 0 auto;z-index:50;color:var(--paper);transition:background-color .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease)}
-.nav.solid{background:rgba(231,231,233,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
-.menu-open .nav{background:transparent;color:var(--paper);box-shadow:none}
-.nav .g{height:64px;align-items:center}
-.logo{grid-column:1/4;display:inline-flex;align-items:center;gap:10px;justify-self:start;font:400 25px/1 var(--serif);text-transform:uppercase;letter-spacing:.06em}
-.logo svg{width:30px;height:auto;transition:transform .6s var(--ease)}.logo:hover svg{transform:rotate(-8deg) scale(1.06)}
-.nav ul{grid-column:4/11;display:flex;gap:clamp(14px,2vw,32px);list-style:none;margin:0;padding:0}
-.nav ul a{display:inline-flex;gap:6px;align-items:baseline;font-size:14px;font-weight:500;position:relative}
-.nav ul a sup{font:10px var(--mono);opacity:.6}
-.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
-.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
-.meta{grid-column:11/13;justify-self:end;display:flex;gap:16px;align-items:center}
-.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:12px 0;font-weight:500;min-width:44px}
-.drawer{position:fixed;inset:0;z-index:45;background:var(--green);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:96px var(--gut) 32px;gap:4px;transform:translateY(-100%);transition:transform .8s var(--ease)}
-.drawer a{font-size:clamp(34px,10vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1.02;display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--rule-l);padding-top:6px}
-.drawer a span{font:12px var(--mono)}
-.menu-open .drawer{transform:none}
-@media(max-width:1000px){.nav ul{display:none}.menu-btn{display:block}.logo{grid-column:1/8}.meta{grid-column:8/13}}
-</style>
+<!-- ===== NAV ===== -->
 <header class="nav" id="nav">
   <div class="g">
-    <a href="#top" class="logo"><svg viewBox="0 0 68 76" aria-hidden="true"><path d="M34 2 66 15v24c0 19-13 31-32 36C15 70 2 58 2 39V15z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M34 20l10 26H24z" fill="currentColor"/></svg><span class="brand"> ЗГРАЯ</span></a>
+    <a class="logo" href="./"><img src="img/emblem.png" alt="" width="34" height="37"><span>Зграя</span></a>
     <ul>
-      <li><a href="#product"><sup>01</sup>Продукт</a></li><li><a href="#brand"><sup>02</sup>Бренд</a></li><li><a href="#process"><sup>03</sup>Виробництво</a></li><li><a href="#cocktails"><sup>04</sup>Коктейлі</a></li><li><a href="#partners"><sup>05</sup>Партнерам</a></li><li><a href="#faq"><sup>06</sup>FAQ</a></li><li><a href="#contact"><sup>07</sup>Контакти</a></li>
+<li><a href="#vodka">Продукт</a></li>
+<li><a href="#brand">Бренд</a></li>
+<li><a href="#process">Виробництво</a></li>
+<li><a href="#cocktails">Коктейлі</a></li>
+<li><a href="#partners">Партнерам</a></li>
+<li><a href="#faq">FAQ</a></li>
     </ul>
-    <div class="meta"><span class="lang mono"><b>UA</b><span>EN</span></span><button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="drawer">Меню</button></div>
+    <div class="meta">
+      <span class="lang mono"><a href="./" hreflang="uk" lang="uk" aria-current="page">UA</a><a href="en/" hreflang="en" lang="en">EN</a></span>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" data-open="Меню" data-close="Закрити">Меню</button>
+    </div>
   </div>
 </header>
-<nav class="drawer" id="drawer" aria-label="Меню">
-  <a href="#product"><span>01</span>Продукт</a><a href="#brand"><span>02</span>Бренд</a><a href="#process"><span>03</span>Виробництво</a><a href="#cocktails"><span>04</span>Коктейлі</a><a href="#partners"><span>05</span>Партнерам</a><a href="#faq"><span>06</span>FAQ</a><a href="#contact"><span>07</span>Контакти</a>
+<nav class="drawer" id="drawer" aria-label="Мобільне меню">
+<a href="#vodka">Продукт</a><a href="#brand">Бренд</a><a href="#process">Виробництво</a><a href="#cocktails">Коктейлі</a><a href="#partners">Партнерам</a><a href="#faq">FAQ</a><a href="#contact">Контакти</a>
+  <div class="drawer-lang mono"><span class="lang mono"><a href="./" hreflang="uk" lang="uk" aria-current="page">UA</a><a href="en/" hreflang="en" lang="en">EN</a></span></div>
 </nav>
 
 <main id="top">
-<!-- ===== ПЕРШИЙ ЕКРАН ===== -->
-<style>
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;background:#050706;color:var(--paper);overflow:hidden;isolation:isolate}
-.hero-media{position:absolute;inset:0;z-index:-2}
-.hero-media img,.hero-media video{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
-.go .hero-media img,.go .hero-media video{animation:settle 3.2s var(--ease) forwards}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,7,6,.45) 0%,transparent 22%,transparent 55%,rgba(5,7,6,.78) 100%)}
-.hero-top{position:absolute;top:96px;left:0;right:0}
-.hero-top .mono{grid-column:7/10;color:var(--silver);line-height:1.6}.hero-top .mono:last-child{grid-column:10/13}
-.hero-title{position:absolute;left:0;right:0;bottom:132px}
-.hero h1{grid-column:7/13;font:400 clamp(70px,10.6vw,196px)/.9 var(--serif);text-transform:uppercase;display:flex;overflow:hidden;padding:.04em 0 .06em;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
-.hero h1 span{display:inline-block;transform:translateY(110%);background:linear-gradient(180deg,#fff 0%,#E7E7E9 32%,#9CA0A3 52%,#F4F4F6 66%,#B6B9BC 82%,#7d8184 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#E7E7E9}
-.go .hero h1 span{animation:up 1.3s var(--ease) forwards}
-.hero-info{position:absolute;left:0;right:0;bottom:24px}
-.hero-info>div{grid-column:span 3;border-top:1px solid var(--rule-l);padding-top:12px;display:grid;gap:4px;opacity:0}
-.go .hero-info>div{animation:fade 1.2s var(--ease) forwards}
-.hero-info .mono{color:var(--silver)}.hero-info b{font-weight:500;font-size:clamp(16px,1.5vw,22px);letter-spacing:-.02em}
-@media(max-width:760px){.hero-top .mono{grid-column:1/7!important}.hero-top .mono:last-child{grid-column:7/13!important}.hero h1{grid-column:1/13}.hero-title{bottom:190px}.hero-info>div{grid-column:span 6;margin-top:14px}}
-</style>
-<section class="hero" id="hero" aria-label="Перший екран">
-  <div class="hero-media">
-    <!-- Своє відео: розкоментуйте рядок нижче і покладіть файл у videos/hero.mp4 -->
-        <!-- Відео першого екрана: замініть файл videos/hero.mp4 на своє (MP4, H.264, без звуку) -->
-    <video id="hero-video" muted playsinline preload="auto" aria-hidden="true"><source src="videos/hero.mp4" type="video/mp4"></video>
-  </div>
-  <div class="hero-top g"><span class="mono">Преміум горілка<br>Україна</span><span class="mono">Тут слоган бренду: коротко про те, що вас об'єднує.</span></div>
-  <div class="hero-title g"><h1 id="hero-h1" aria-label="НАЗВА">ЗГРАЯ</h1></div>
-  <div class="hero-info g">
-    <div><span class="mono">Категорія</span><b>Преміум горілка</b></div>
-    <div><span class="mono">Міцність</span><b>40% об.</b></div>
-    <div><span class="mono">Об'єм</span><b>0,5 л · 0,7 л</b></div>
-    <div><span class="mono">Походження</span><b>Distilled and bottled in Ukraine</b></div>
-  </div>
-</section>
-
-<!-- ===== 01 ПРОДУКТ ===== -->
-<style>
-.product{padding-block:clamp(20px,3vw,40px) clamp(80px,10vw,150px);background:var(--paper-2)}
-.product .sh{margin-bottom:clamp(40px,6vw,96px)}
-.prod-img{grid-column:1/6;position:relative;margin:0;padding-bottom:32px;overflow:hidden;cursor:zoom-in}
-.prod-img img{width:100%;aspect-ratio:817/1300;object-fit:contain;transition:transform 1.6s var(--ease)}
-.prod-img:hover img{transform:scale(1.04)}
-.loupe{position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid var(--ink);background:var(--paper-2) no-repeat;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s var(--ease);box-shadow:0 18px 40px rgba(0,0,0,.18)}
-.prod-img:hover .loupe{opacity:1;transform:scale(1)}
-.prod-img figcaption{position:absolute;left:0;bottom:0;color:var(--grey)}
-.prod-data{grid-column:7/13;display:grid;align-content:space-between;gap:48px}
-.big-num{font-size:clamp(150px,24vw,380px);font-weight:700;letter-spacing:-.07em;line-height:.74;display:flex;align-items:flex-start}
-.big-num small{font-size:.28em;letter-spacing:-.04em;margin-left:.08em;font-weight:600}
-.big-cap{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--ink);padding-top:10px;margin-top:20px;color:var(--grey)}
-.spec{width:100%;border-collapse:collapse}
-.spec th,.spec td{text-align:left;padding:14px 0;border-top:1px solid var(--rule);vertical-align:top}
-.spec tr:last-child th,.spec tr:last-child td{border-bottom:1px solid var(--rule)}
-.spec th{font:400 11px var(--mono);text-transform:uppercase;color:var(--grey);width:42%;padding-top:17px}
-.spec td{font-size:17px;font-weight:500;letter-spacing:-.02em}
-@media(max-width:760px){.prod-img{grid-column:2/12}.prod-data{grid-column:1/13;margin-top:40px}.loupe{display:none}}
-</style>
-<section class="product" id="product">
-  <div class="sh g mono rv"><span class="idx">01</span><span class="lbl">Продукт</span><span class="note">Технічний паспорт горілки.</span></div>
-  <div class="g">
-    <figure class="prod-img rv" id="prod-img">
-      <img src="img/bottle.svg" alt="Пляшка горілки" width="817" height="1300">
-      <span class="loupe" id="loupe" aria-hidden="true"></span>
-      <figcaption class="mono"><span class="brand">ЗГРАЯ</span> Premium · 0,5 л · 0,7 л</figcaption>
-    </figure>
-    <div class="prod-data">
-      <div class="rv d1">
-        <div class="big-num" aria-label="40 відсотків">40<small>%</small></div>
-        <div class="big-cap mono"><span>Об'ємна частка етилового спирту</span><span>Alc. 40% vol.</span></div>
+  <!-- ===== HERO ===== -->
+  <section class="hero" data-nav-dark aria-label="Зграя Premium">
+    <div class="hero-stage">
+      <div class="hero-media">
+        <!-- Відео / Video: /videos/zgraya.mp4 -->
+        <video id="hero-video" muted playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true">
+          <source src="videos/zgraya-720.mp4?v=2" type="video/mp4" media="(max-width: 900px)">
+<source src="videos/zgraya.mp4?v=2" type="video/mp4">
+        </video>
       </div>
-      <table class="spec rv d2"><tbody>
-        <tr><th scope="row">Назва</th><td><span class="brand">НАЗВА</span> Преміум</td></tr>
-        <tr><th scope="row">Вид продукту</th><td>Горілка</td></tr>
-        <tr><th scope="row">Міцність</th><td>40,0 ± 0,2 % об.</td></tr>
-        <tr><th scope="row">Об'єм</th><td>0,5 л · 0,7 л</td></tr>
-        <tr><th scope="row">Виробництво</th><td>Україна</td></tr>
-      </tbody></table>
+      <div class="hero-top g">
+        <span class="mono">Преміум горілка<br>Україна</span>
+        <span class="mono">Зграя — це ми, з’єднані міцною дружбою, метою, справою життя.</span>
+      </div>
+      <div class="hero-title g">
+        <h1 aria-label="Зграя"><span>З</span><span>г</span><span>р</span><span>а</span><span>я</span></h1>
+      </div>
     </div>
-  </div>
-</section>
+    <div class="hero-info g">
+<div><span class="mono">Категорія</span><b>Преміум горілка</b></div><div><span class="mono">Міцність</span><b>40% об.</b></div><div><span class="mono">Об’єм</span><b>0,5 л · 0,7 л</b></div><div><span class="mono">Походження</span><b>Distilled and bottled in Ukraine</b></div>    </div>
+  </section>
 
-<!-- ===== 02 БРЕНД ===== -->
-<style>
-.manifest{padding-block:clamp(20px,3vw,40px) clamp(96px,12vw,180px)}
-.manifest .sh{margin-bottom:clamp(56px,9vw,140px)}
-.man-text{grid-column:3/13;font-size:clamp(32px,4.9vw,78px);font-weight:500;letter-spacing:-.04em;line-height:1.02}
-.man-text .w{opacity:.14;transition:opacity .35s linear}.man-text .w.on{opacity:1}.man-text .hl{color:var(--green-3)}
-.man-foot{grid-column:3/13;display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px clamp(24px,4vw,64px);margin-top:clamp(56px,7vw,110px)}
-.man-foot img{width:280px;max-width:100%;flex:none}
-.man-foot p{flex:1 1 260px;color:var(--grey);max-width:46ch}
-.man-foot .mono{margin-left:auto;text-align:right;line-height:1.6}
-@media(max-width:760px){.man-text,.man-foot{grid-column:1/13}}
-</style>
-<section class="manifest" id="brand">
-  <div class="sh g mono rv"><span class="idx">02</span><span class="lbl">Бренд</span><span class="note">Символ і історія, з яких почався бренд.</span></div>
-  <div class="g">
-    <p class="man-text" id="man-text">Тут маніфест вашого бренду. Кожне слово підсвічується, коли відвідувач гортає сторінку. Розкажіть, що означає символ на етикетці і для кого ви створили цю горілку: для тих, хто тримається <span class="hl">своїх.</span></p>
-    <div class="man-foot">
-      <img class="rv" src="img/emblem.svg" alt="Емблема бренду" width="338" height="376">
-      <p class="rv d1">Для друзів, партнерів і побратимів. Коротке пояснення до емблеми або історії бренду.</p>
-      <span class="mono rv d2">Девіз<br>Ваш девіз тут</span>
+  <!-- ===== 01 PRODUCT ===== -->
+  <section class="product" id="vodka">
+    <div class="sh g mono rv"><span class="idx">01</span><span class="lbl">Продукт</span><span class="note">Технічний паспорт горілки Зграя Преміум.</span></div>
+    <div class="g">
+      <figure class="prod-img rv" data-svg="img/bottle-0-75.svg" style="margin:0">
+        <picture><source srcset="img/bottle-0-75.webp" type="image/webp"><img src="img/bottle-0-75.png" alt="Пляшка горілки Зграя Преміум" loading="lazy" width="817" height="1300"></picture>
+        <span class="loupe" aria-hidden="true"></span>
+        <figcaption class="mono">Зграя Premium · 0,5 л · 0,7 л</figcaption>
+      </figure>
+      <div class="prod-data">
+        <div class="rv d1">
+          <div class="big-num" aria-label="40 відсотків">40<small>%</small></div>
+          <div class="big-cap mono"><span>Об’ємна частка етилового спирту</span><span>Alc. 40% vol.</span></div>
+        </div>
+        <table class="spec rv d2">
+<tr><th scope="row">Назва</th><td>Зграя Преміум</td></tr><tr><th scope="row">Вид продукту</th><td>Горілка</td></tr><tr><th scope="row">Міцність</th><td>40,0 ± 0,2 % об.</td></tr><tr><th scope="row">Об’єм</th><td>0,5 л · 0,7 л</td></tr><tr><th scope="row">Виробництво</th><td>Україна</td></tr>        </table>
+      </div>
+
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===== 03 ВИРОБНИЦТВО ===== -->
-<style>
-.proc{position:relative;background:var(--green);color:var(--paper)}
-.proc-sticky{padding-block:clamp(20px,3vw,40px) clamp(64px,8vw,110px)}
-.proc .sh{margin-bottom:clamp(32px,4vw,56px)}
-.proc-track{display:flex;flex-direction:column;gap:40px;padding-inline:var(--gut)}
-.pstep{display:grid;grid-template-rows:auto auto 1fr auto;gap:18px;border-left:1px solid var(--rule-l);padding-left:var(--gap);padding-right:clamp(16px,2.4vw,40px)}
-.pstep .num{font-size:clamp(110px,12vw,200px);font-weight:700;letter-spacing:-.08em;line-height:.74}
-.pstep h3{font-size:clamp(28px,2.6vw,40px);line-height:1}
-.pstep p{font-size:15px;line-height:1.55;max-width:38ch;opacity:.86}
-.pstep dl{margin:0;display:grid}
-.pstep dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;border-top:1px solid var(--rule-l);padding:9px 0;font-size:14px}
-.pstep dl div:last-child{border-bottom:1px solid var(--rule-l)}
-.pstep dt{font:11px var(--mono);text-transform:uppercase;color:var(--silver);padding-top:2px}.pstep dd{margin:0;font-weight:500}
-.proc-progress{display:none}
-.proc.pin .proc-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;padding-block:78px 28px}
-.proc.pin .proc-track{flex-direction:row;gap:0;width:max-content;flex:1;min-height:0;will-change:transform}
-.proc.pin .pstep{flex:0 0 min(440px,84vw)}
-.proc.pin .proc-progress{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding-inline:var(--gut);margin-top:22px}
-.proc-line{height:1px;background:var(--rule-l);position:relative}
-.proc-line i{position:absolute;inset:0;background:var(--paper);transform:scaleX(0);transform-origin:left}
-</style>
-<section class="proc" id="process" aria-label="Виробництво">
-  <div class="proc-sticky">
-    <div class="sh g mono"><span class="idx">03</span><span class="lbl">Виробництво</span><span class="note">Шість етапів від води до пляшки.</span></div>
-    <div class="proc-track" id="proc-track">
-      <article class="pstep"><div class="num">01</div><h3>Водопідготовка</h3><p>Вода складає більшу частину пляшки і найбільше впливає на м'якість. Її очищують і пом'якшують у кілька етапів.</p><dl><div><dt>Джерело</dt><dd>Артезіанська свердловина</dd></div><div><dt>Очищення</dt><dd>Зворотний осмос</dd></div></dl></article>
-      <article class="pstep"><div class="num">02</div><h3>Спирт</h3><p>Етиловий ректифікований спирт. Клас спирту визначає, скільки домішок у ньому допустимо.</p><dl><div><dt>Клас</dt><dd>«Люкс»</dd></div><div><dt>Сировина</dt><dd>Зернова</dd></div></dl></article>
-      <article class="pstep"><div class="num">03</div><h3>Сортування</h3><p>Воду і спирт змішують до потрібної міцності та перемішують до однорідності.</p><dl><div><dt>Міцність</dt><dd>40,0 ± 0,2 % об.</dd></div><div><dt>Вимір при</dt><dd>+20 °C</dd></div></dl></article>
-      <article class="pstep"><div class="num">04</div><h3>Фільтрація</h3><p>Сортівка проходить крізь активоване вугілля і фільтри тонкого очищення.</p><dl><div><dt>Сорбент</dt><dd>Активоване вугілля</dd></div><div><dt>Фініш</dt><dd>Картриджі 1 мкм</dd></div></dl></article>
-      <article class="pstep"><div class="num">05</div><h3>Відпочинок</h3><p>Горілку витримують у закритих ємностях, щоб смак і аромат стабілізувалися.</p><dl><div><dt>Тривалість</dt><dd>Від 24 год</dd></div><div><dt>Ємності</dt><dd>Нержавіюча сталь</dd></div></dl></article>
-      <article class="pstep"><div class="num">06</div><h3>Розлив і контроль</h3><p>Розлив на автоматичній лінії, лабораторна перевірка кожної партії та акцизна марка.</p><dl><div><dt>Контроль</dt><dd>Кожна партія</dd></div><div><dt>Показники</dt><dd>Міцність, прозорість, смак, аромат</dd></div></dl></article>
+  <!-- ===== 02 BRAND ===== -->
+  <section class="manifest" id="brand">
+    <div class="sh g mono rv"><span class="idx">02</span><span class="lbl">Бренд</span><span class="note">Символ, з якого все почалося: вовк-ватажок і зграя з семи.</span></div>
+    <div class="g">
+      <p class="man-text" id="man-text">Вовк ніколи не йде сам. На медальйоні ватажок, на етикетці вся зграя: сім вовків пліч-о-пліч. Ми створили горілку для тих, хто тримається <em>своїх</em>.</p>
+      <div class="man-foot">
+        <img class="rv" src="img/emblem.svg" alt="Емблема: вовк і напис «Шлях до успіху і перемог — сильна Зграя і міцна»" width="338" height="376">
+        <p class="rv d1">Для друзів, партнерів і побратимів. Для людей, з якими пройдено шлях до успіху і перемог.</p>
+        <span class="mono rv d2">Девіз<br>Сильна зграя і міцна</span>
+      </div>
     </div>
-    <div class="proc-progress mono" aria-hidden="true"><span>Виробництво</span><div class="proc-line"><i id="proc-fill"></i></div><span id="proc-count">01 / 06</span></div>
-  </div>
-</section>
+  </section>
 
-<!-- ===== 04 КОКТЕЙЛІ ===== -->
-<style>
-.cocktails{padding-block:clamp(20px,3vw,40px) clamp(80px,10vw,150px)}
-.cocktails .sh{margin-bottom:clamp(40px,6vw,96px)}
-.ck-grid{grid-column:1/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(40px,4vw,64px) var(--gap);align-items:start}
-.ck{display:grid;gap:12px}
-.ck-ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ink)}
-.ck-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.ck:hover .ck-ph img{transform:scale(1.045)}
-.ck-abv{position:absolute;left:10px;top:10px;background:var(--bg);padding:4px 8px;font-size:11px}
-.ck-top{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ink);padding-top:10px;color:var(--grey);font-size:11px}
-.ck h3{font-size:clamp(24px,2.1vw,34px);letter-spacing:-.045em;line-height:.95}
-.ck-d{color:var(--grey);font-size:15px;line-height:1.45;max-width:34ch}
-.ck-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;cursor:pointer;font-size:15px;font-weight:600;transition:color .3s;min-height:44px}
-.ck-toggle i{position:relative;width:14px;height:14px}
-.ck-toggle i::before,.ck-toggle i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .5s var(--ease)}
-.ck-toggle i::after{transform:rotate(90deg)}
-.ck.open .ck-toggle,.ck:hover .ck-toggle{color:var(--green-2)}.ck.open .ck-toggle i::after{transform:rotate(0)}
-.ck-recipe{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}.ck.open .ck-recipe{grid-template-rows:1fr}
-.ck-in{overflow:hidden;min-height:0}
-.ck-in h4{font:400 10px var(--mono);text-transform:uppercase;color:var(--grey);margin:18px 0 8px}
-.ck-ing{list-style:none;margin:0;padding:0}
-.ck-ing li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
-.ck-ing li:last-child{border-bottom:1px solid var(--rule)}.ck-ing b{font-weight:500;white-space:nowrap}.ck-ing li.ours{color:var(--green)}
-.ck-steps{margin:0;padding:0;list-style:none;counter-reset:st;display:grid;gap:8px}
-.ck-steps li{counter-increment:st;display:grid;grid-template-columns:26px minmax(0,1fr);font-size:15px;line-height:1.45}
-.ck-steps li::before{content:counter(st,decimal-leading-zero);font:11px var(--mono);color:var(--green-2);padding-top:3px}
-.ck-more{grid-column:1/13;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--ink);padding-top:20px}
-.ck-more p{font-size:clamp(22px,2.2vw,34px);font-weight:600;letter-spacing:-.04em;line-height:1}.ck-more p span{color:var(--grey);font-weight:500}
-.ck-chips{grid-column:1/13;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.ck-chips span{border:1px solid var(--rule);padding:8px 14px;font-size:14px;font-weight:500}
-@media(max-width:1000px){.ck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.ck-grid{grid-template-columns:1fr}}
-</style>
-<section class="cocktails" id="cocktails">
-  <div class="sh g mono rv"><span class="idx">04</span><span class="lbl">Коктейлі</span><span class="note">Класичні рецепти, у яких чиста горілка працює найкраще. Натисніть «Рецепт», щоб відкрити.</span></div>
-  <div class="g">
-    <div class="ck-grid" id="ck-grid"></div>
-    <div class="ck-more rv"><p>Ще 8 рецептів <span>у колекції коктейлів</span></p><a class="btn" href="#cocktails" id="ck-all">Дивитись усі коктейлі<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
-    <div class="ck-chips" id="ck-chips" hidden></div>
-  </div>
-</section>
-
-<!-- ===== 05 ПАРТНЕРАМ ===== -->
-<style>
-.partners{background:var(--green-deep);color:var(--paper);padding-block:clamp(20px,3vw,40px) clamp(80px,10vw,150px)}
-.partners .sh{margin-bottom:clamp(40px,6vw,96px)}
-.docs{grid-column:1/6}.logi{grid-column:7/13}
-.docs h3,.logi h3{font-size:clamp(28px,2.6vw,40px);letter-spacing:-.04em;margin-bottom:24px}
-.docs ul{list-style:none;margin:0;padding:0}
-.docs li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:baseline;border-top:1px solid var(--rule-l);padding:14px 0}
-.docs li:last-child{border-bottom:1px solid var(--rule-l)}
-.docs li .mono{color:var(--silver);font-size:11px}.docs li b{font-weight:500;font-size:17px;letter-spacing:-.02em}
-.docs li em{font:normal 11px var(--mono);color:var(--silver);text-transform:uppercase}
-.docs .btn{margin-top:28px}
-.partners .spec th{color:var(--silver)}.partners .spec th,.partners .spec td{border-color:var(--rule-l)}.partners .spec td{font-size:16px}
-.tbd-note{margin-top:16px;color:var(--silver);font-size:14px}.tbd-note b{color:var(--green-3)}
-@media(max-width:860px){.docs,.logi{grid-column:1/13}.logi{margin-top:64px}}
-</style>
-<section class="partners dark" id="partners">
-  <div class="sh g mono rv"><span class="idx">05</span><span class="lbl">Партнерам</span><span class="note">Дистриб'юторам, мережам, ресторанам і HoReCa.</span></div>
-  <div class="g">
-    <div class="docs">
-      <h3 class="rv">Документи</h3>
-      <ul>
-        <li class="rv"><span class="mono">D-01</span><b>Прайс-лист</b><em>За запитом</em></li>
-        <li class="rv"><span class="mono">D-02</span><b>Декларація відповідності</b><em>PDF</em></li>
-        <li class="rv"><span class="mono">D-03</span><b>Специфікація продукту</b><em>PDF</em></li>
-        <li class="rv"><span class="mono">D-04</span><b>Протокол лабораторних випробувань</b><em>PDF</em></li>
-        <li class="rv"><span class="mono">D-05</span><b>Фото пакування та POS-матеріали</b><em>ZIP</em></li>
-        <li class="rv"><span class="mono">D-06</span><b>Логістичний паспорт</b><em>XLSX</em></li>
-      </ul>
-      <a class="btn on-ink rv" href="#contact">Запросити документи<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+  <!-- ===== 03 PRODUCTION ===== -->
+  <section class="proc" id="process" aria-label="Виробництво">
+    <div class="proc-sticky">
+      <div class="sh g mono"><span class="idx">03</span><span class="lbl">Виробництво</span><span class="note" style="color:var(--silver)">Шість етапів від води до пляшки.</span></div>
+      <div class="proc-track" id="proc-track">
+        <article class="pstep">
+          <div class="num">01</div><h3>Водопідготовка</h3>
+          <p>Вода становить 60 % об’єму пляшки і найбільше впливає на м’якість. Її очищують механічно, пропускають через зворотний осмос і пом’якшують.</p>
+          <dl><div><dt>Джерело</dt><dd class="tbd">Артезіанська свердловина</dd></div><div><dt>Очищення</dt><dd class="tbd">Зворотний осмос</dd></div><div><dt>Жорсткість</dt><dd class="tbd">≤ 0,2 ммоль/дм³</dd></div></dl>
+        </article>
+        <article class="pstep">
+          <div class="num">02</div><h3>Спирт</h3>
+          <p>Етиловий ректифікований спирт. Його клас визначає граничний вміст домішок: метанолу, сивушних олій, альдегідів і естерів.</p>
+          <dl><div><dt>Клас</dt><dd class="tbd">«Люкс»</dd></div><div><dt>Сировина</dt><dd class="tbd">Зернова</dd></div><div><dt>Метанол</dt><dd>≤ 0,03 % у перерах. на безводний спирт</dd></div></dl>
+        </article>
+        <article class="pstep">
+          <div class="num">03</div><h3>Сортування</h3>
+          <p>Підготовлену воду і спирт змішують у сортувальних чанах до цільової міцності та перемішують до повної однорідності.</p>
+          <dl><div><dt>Міцність</dt><dd>40,0 ± 0,2 % об.</dd></div><div><dt>Вимір при</dt><dd>+20 °C</dd></div><div><dt>Співвідношення</dt><dd>≈ 0,4 л спирту на 1 л</dd></div></dl>
+        </article>
+        <article class="pstep">
+          <div class="num">04</div><h3>Фільтрація</h3>
+          <p>Сортівку пропускають через колони з активованим вугіллям, що поглинає залишкові домішки, а потім через фільтри тонкого очищення.</p>
+          <dl><div><dt>Сорбент</dt><dd class="tbd">Активоване вугілля</dd></div><div><dt>Фініш</dt><dd class="tbd">Картриджі 1 мкм</dd></div></dl>
+        </article>
+        <article class="pstep">
+          <div class="num">05</div><h3>Відпочинок</h3>
+          <p>Готову горілку витримують у закритих ємностях, щоб смак і аромат стабілізувалися перед розливом.</p>
+          <dl><div><dt>Тривалість</dt><dd class="tbd">Від 24 год</dd></div><div><dt>Ємності</dt><dd class="tbd">Нержавіюча сталь</dd></div></dl>
+        </article>
+        <article class="pstep">
+          <div class="num">06</div><h3>Розлив і контроль</h3>
+          <p>Розлив на автоматичній лінії. Кожну партію перевіряє лабораторія, на пляшку наклеюють акцизну марку.</p>
+          <dl><div><dt>Контроль</dt><dd class="tbd">Кожна партія</dd></div><div><dt>Показники</dt><dd>Міцність, прозорість, смак, аромат</dd></div></dl>
+        </article>
+      </div>
+      <div class="proc-progress mono" aria-hidden="true">
+        <span>Виробництво</span>
+        <div class="proc-line"><i id="proc-fill"></i></div>
+        <span id="proc-count">01 / 06</span>
+      </div>
     </div>
-    <div class="logi">
-      <h3 class="rv">Логістика</h3>
-      <table class="spec rv d1"><tbody>
-        <tr><th scope="row">Тара</th><td>Скляна пляшка 0,5 л і 0,7 л</td></tr>
-        <tr><th scope="row">Висота пляшки</th><td>0,5 л — 270 мм · 0,7 л — 300 мм</td></tr>
-        <tr><th scope="row">Вага брутто</th><td>0,5 л — 0,8 кг · 0,7 л — 1,1 кг</td></tr>
-        <tr><th scope="row">Пляшок у ящику</th><td>0,5 л — 12 шт. · 0,7 л — 6 шт.</td></tr>
-        <tr><th scope="row">Ящиків на палеті</th><td>0,5 л — 75 шт. · 0,7 л — 100 шт.</td></tr>
-        <tr><th scope="row">Пляшок на палеті</th><td>0,5 л — 900 шт. · 0,7 л — 600 шт.</td></tr>
-        <tr><th scope="row">Палета</th><td>EUR 1200 × 800 мм</td></tr>
-        <tr><th scope="row">Мінімальне замовлення</th><td>1 палета</td></tr>
-      </tbody></table>
-      <p class="tbd-note"><b>*</b> Зразок даних — замініть на підтверджені виробником.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===== 06 FAQ ===== -->
-<style>
-.faq{padding-block:clamp(20px,3vw,40px) clamp(80px,10vw,150px)}
-.faq .sh{margin-bottom:clamp(40px,6vw,96px)}
-.faq-list{grid-column:3/13}
-.faq details{border-top:1px solid var(--rule)}.faq details:last-child{border-bottom:1px solid var(--rule)}
-.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) 20px;gap:12px;align-items:baseline;padding:22px 0;font-size:clamp(20px,2vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.1;transition:color .3s}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:hover{color:var(--green-2)}
-.faq summary .mono{color:var(--grey);font-size:11px}
-.faq summary i{position:relative;width:16px;height:16px;align-self:center}
-.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .5s var(--ease)}
-.faq summary i::after{transform:rotate(90deg)}.faq details[open] summary i::after{transform:rotate(0)}
-.ans{padding:0 0 26px 76px;color:var(--grey);max-width:76ch;display:grid;gap:10px;animation:fade .6s var(--ease)}
-@media(max-width:760px){.faq-list{grid-column:1/13}.faq summary{grid-template-columns:44px minmax(0,1fr) 16px}.ans{padding-left:0}}
-</style>
-<section class="faq" id="faq">
-  <div class="sh g mono rv"><span class="idx">06</span><span class="lbl">Питання і відповіді</span><span class="note">Те, про що питають найчастіше.</span></div>
-  <div class="g"><div class="faq-list" id="faq-list"></div></div>
-</section>
+  <!-- ===== 04 COCKTAILS ===== -->
+  <section class="cocktails" id="cocktails">
+    <div class="sh g mono rv"><span class="idx">04</span><span class="lbl">Коктейлі</span><span class="note">Класичні рецепти, де чиста горілка без присмаку працює найкраще. Натисніть на картку, щоб відкрити рецепт.</span></div>
+    <div class="g">
+      <div class="ck-grid">
+<a class="ck rv" href="cocktails/vodka-martini/" data-m="stir">
+          <div class="ck-ph"><img src="img/cocktails/vodka-martini.jpg" alt="Коктейль Vodka Martini" loading="lazy" width="428" height="534"><span class="ck-abv mono">≈ 29 %</span></div>
+          <div class="ck-top mono"><span>C-01</span><span>Стір · Коктейльна</span></div>
+          <h3>Vodka Martini</h3>
+          <p class="ck-d">Сухий і чистий. Найкраще показує саму горілку.</p>
+          <span class="ck-go">Рецепт<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+        </a>
+<a class="ck rv d1" href="cocktails/espresso-martini/" data-m="shake">
+          <div class="ck-ph"><img src="img/cocktails/espresso-martini.jpg" alt="Коктейль Espresso Martini" loading="lazy" width="428" height="534"><span class="ck-abv mono">≈ 17 %</span></div>
+          <div class="ck-top mono"><span>C-02</span><span>Шейк · Коктейльна</span></div>
+          <h3>Espresso Martini</h3>
+          <p class="ck-d">Кава, горілка і кавовий лікер під густою пінкою.</p>
+          <span class="ck-go">Рецепт<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+        </a>
+<a class="ck rv d2" href="cocktails/kyiv-mule/" data-m="build">
+          <div class="ck-ph"><img src="img/cocktails/kyiv-mule.jpg" alt="Коктейль Kyiv Mule" loading="lazy" width="428" height="534"><span class="ck-abv mono">≈ 9 %</span></div>
+          <div class="ck-top mono"><span>C-03</span><span>Білд · Мідний кухоль</span></div>
+          <h3>Kyiv Mule</h3>
+          <p class="ck-d">Імбирне пиво, лайм і горілка в мідному кухлі.</p>
+          <span class="ck-go">Рецепт<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+        </a>
+<a class="ck rv d3" href="cocktails/bloody-mary/" data-m="build">
+          <div class="ck-ph"><img src="img/cocktails/bloody-mary.jpg" alt="Коктейль Bloody Mary" loading="lazy" width="428" height="534"><span class="ck-abv mono">≈ 11 %</span></div>
+          <div class="ck-top mono"><span>C-04</span><span>Ролінг · Хайбол</span></div>
+          <h3>Bloody Mary</h3>
+          <p class="ck-d">Томатний сік, спеції і лимон. Класика бранчу.</p>
+          <span class="ck-go">Рецепт<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </div>
+      <div class="ck-more rv">
+        <p>Ще 8 рецептів <span>у колекції «Зграя в коктейлях»</span></p>
+        <a class="btn on-paper" href="cocktails/">Дивитись усі коктейлі<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 PARTNERS ===== -->
+  <section class="partners dark" id="partners">
+    <div class="sh g mono rv"><span class="idx">05</span><span class="lbl">Партнерам</span><span class="note">Дистриб’юторам, мережам, ресторанам і HoReCa.</span></div>
+    <div class="g">
+      <div class="docs">
+        <h3 class="rv">Документи</h3>
+        <ul>
+<li class="rv"><span class="mono">D-01</span><b>Прайс-лист</b><em>За запитом</em></li>
+<li class="rv"><span class="mono">D-02</span><b>Декларація відповідності</b><em>PDF</em></li>
+<li class="rv"><span class="mono">D-03</span><b>Специфікація продукту</b><em>PDF</em></li>
+<li class="rv"><span class="mono">D-04</span><b>Протокол лабораторних випробувань</b><em>PDF</em></li>
+<li class="rv"><span class="mono">D-05</span><b>Фото пакування та POS-матеріали</b><em>ZIP</em></li>
+<li class="rv"><span class="mono">D-06</span><b>Логістичний паспорт</b><em>XLSX</em></li>
+        </ul>
+        <a class="btn on-ink rv" href="#contact">Запросити документи<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="logi">
+        <h3 class="rv">Логістика</h3>
+        <table class="spec rv d1">
+<tr><th scope="row">Тара</th><td>Скляна пляшка 0,5 л і 0,7 л</td></tr><tr><th scope="row">Висота пляшки</th><td><span class="tbd">0,5 л — 270 мм · 0,7 л — 300 мм</span></td></tr><tr><th scope="row">Вага брутто</th><td><span class="tbd">0,5 л — 0,8 кг · 0,7 л — 1,1 кг</span></td></tr><tr><th scope="row">Пляшок у ящику</th><td><span class="tbd">0,5 л — 12 шт. · 0,7 л — 6 шт.</span></td></tr><tr><th scope="row">Ящиків на палеті</th><td><span class="tbd">0,5 л — 75 шт. · 0,7 л — 100 шт.</span></td></tr><tr><th scope="row">Пляшок на палеті</th><td><span class="tbd">0,5 л — 900 шт. · 0,7 л — 600 шт.</span></td></tr><tr><th scope="row">Палета</th><td><span class="tbd">EUR 1200 × 800 мм</span></td></tr><tr><th scope="row">Мінімальне замовлення</th><td><span class="tbd">1 палета</span></td></tr>        </table>
+        <p class="tbd-note"><b>*</b> Дані потребують підтвердження виробником.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 FAQ ===== -->
+  <section class="faq" id="faq">
+    <div class="sh g mono rv"><span class="idx">06</span><span class="lbl">Питання і відповіді</span><span class="note">Те, про що питають найчастіше.</span></div>
+    <div class="g">
+      <div class="faq-list">
+        <details class="rv"><summary><span class="mono">Q-01</span>Чи можна тримати горілку в морозилці?<i></i></summary>
+          <div class="ans"><p>Так. Розчин міцністю 40 % об. замерзає приблизно при −27 °C, а побутова морозилка тримає −18 °C. Горілка стане густішою, але не замерзне і не розірве пляшку.</p></div></details>
+        <details class="rv"><summary><span class="mono">Q-02</span>Скільки зберігається відкрита пляшка?<i></i></summary>
+          <div class="ans"><p>Горілка не псується, але з відкритої пляшки поступово випаровується спирт. Щільно закрита пляшка у вертикальному положенні зберігає міцність і аромат місяцями.</p></div></details>
+        <details class="rv"><summary><span class="mono">Q-03</span>Що означає спирт класу «Люкс»?<i></i></summary>
+          <div class="ans"><p>Це клас ректифікованого спирту за ДСТУ 4221. Він нормує граничний вміст домішок, зокрема метанолу: не більше 0,03 % у перерахунку на безводний спирт. Вищий клас «Альфа» допускає до 0,003 %.</p></div></details>
+        <details class="rv"><summary><span class="mono">Q-04</span>Чи є в складі цукор або ароматизатори?<i></i></summary>
+          <div class="ans"><p><span class="tbd">Ні. Склад: підготовлена питна вода і етиловий ректифікований спирт.</span> Вуглеводів, жирів і білків горілка не містить, уся енергетична цінність походить від етанолу.</p></div></details>
+        <details class="rv"><summary><span class="mono">Q-05</span>Як відрізнити оригінальну пляшку?<i></i></summary>
+          <div class="ans"><p>Перевірте акцизну марку і цілісність ковпачка: ковпачок без слідів попереднього відкриття. Етикетка наклеєна рівно, без бульбашок і зсувів.</p><p>Продаж алкоголю без акцизної марки в Україні заборонений.</p></div></details>
+        <details class="rv"><summary><span class="mono">Q-06</span>Як замовити для ресторану або заходу?<i></i></summary>
+          <div class="ans"><p>Напишіть нам на пошту з розділу «Контакти»: вкажіть місто, обсяг і дату. Ми надішлемо прайс-лист, умови доставки і документи.</p></div></details>
+      </div>
+    </div>
+  </section>
 </main>
 
-<!-- ===== 07 КОНТАКТИ / ПІДВАЛ ===== -->
-<style>
-.foot{padding-block:clamp(20px,3vw,40px) 20px;overflow:hidden;border-top:0}
-.foot .sh{margin-bottom:clamp(48px,7vw,110px)}
-.contact-h{grid-column:3/11;font-size:clamp(44px,6.4vw,104px);letter-spacing:-.05em;line-height:.94}
-.contact-row{grid-column:3/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px var(--gap);margin-top:clamp(40px,5vw,72px)}
-.contact-row>div{border-top:1px solid var(--ink);padding-top:12px;display:grid;gap:6px;align-content:start}
-.contact-row .mono{color:var(--grey)}
-.contact-row .v{font-size:clamp(18px,1.8vw,24px);font-weight:500;letter-spacing:-.02em;overflow-wrap:anywhere}
-.copy{justify-self:start;background:none;border:0;border-bottom:1px solid currentColor;padding:8px 0 2px;cursor:pointer;font-size:14px;font-weight:500;color:var(--green-2)}
-.wordmark{font:400 clamp(90px,26vw,460px)/.8 var(--serif);text-transform:uppercase;text-align:center;letter-spacing:-.01em;margin:clamp(60px,8vw,120px) 0 clamp(20px,3vw,40px);color:var(--green);white-space:nowrap}
-.legal{row-gap:10px;border-top:1px solid var(--rule);padding-top:16px;color:var(--grey)}
-.legal>.mono:first-child{grid-column:1/4}.legal>.mono:nth-child(2){grid-column:4/10}.legal-r{grid-column:10/13;justify-self:end;display:flex;gap:18px}
-.linkish{background:none;border:0;padding:0;cursor:pointer;color:inherit;text-decoration:underline}
-@media(max-width:760px){.contact-h,.contact-row{grid-column:1/13}.contact-row{grid-template-columns:1fr}.legal>*{grid-column:1/13!important;justify-self:start!important}}
-/* cookie */
-.cookie{position:fixed;left:var(--gut);right:var(--gut);bottom:var(--gut);z-index:80;max-width:620px;background:var(--ink);color:var(--paper);padding:22px;transform:translateY(130%);transition:transform .7s var(--ease)}
-.cookie.on{transform:none}
-.cookie p{font-size:14px;color:var(--silver);margin-bottom:16px}
-.cookie b{color:var(--paper);display:block;font-size:17px;margin-bottom:6px}
-.cookie-btns{display:flex;gap:10px;flex-wrap:wrap}.cookie .btn{min-height:46px;padding:0 20px;font-size:14px}
-</style>
+<!-- ===== CONTACT / FOOTER ===== -->
 <footer class="foot" id="contact">
-  <div class="sh g mono rv"><span class="idx">07</span><span class="lbl">Контакти</span><span class="note">Дистриб'ютори, ресторани, корпоративні замовлення.</span></div>
+  <div class="sh g mono rv"><span class="idx">07</span><span class="lbl">Контакти</span><span class="note">Дистриб’ютори, ресторани, корпоративні замовлення.</span></div>
   <div class="g">
-    <h2 class="contact-h rv">Ваш заклик до дії тут</h2>
+    <h2 class="contact-h rv">Приєднуйтесь до зграї</h2>
     <div class="contact-row">
-      <div class="rv"><span class="mono">Пошта</span><span class="v" id="mail">info@zgraya.vodka</span><button class="copy" type="button" id="copy">Скопіювати</button></div>
-      <div class="rv d1"><span class="mono">Сайт</span><span class="v">https://zgraya-seven.vercel.app</span></div>
+      <!-- КОНТАКТИ / CONTACTS: замініть на реальні дані -->
+      <div class="rv"><span class="mono">Пошта</span><span class="v" id="mail">info@zgraya.vodka</span><button class="copy" type="button" data-copy="mail" data-label="Скопіювати">Скопіювати</button></div>
+      <div class="rv d1"><span class="mono">Сайт</span><span class="v">zgraya.vodka</span></div>
       <div class="rv d2"><span class="mono">Відповідь</span><span class="v">Протягом одного робочого дня</span></div>
     </div>
   </div>
-  <div class="wordmark brand" aria-hidden="true">ЗГРАЯ</div>
+  <div class="wordmark" aria-hidden="true">Зграя</div>
   <div class="legal g">
-    <span class="mono">© 2026 <span class="brand">ЗГРАЯ</span></span>
-    <span class="mono">Надмірне вживання алкоголю шкідливе для вашого здоров'я · 18+</span>
-    <span class="legal-r"><button class="mono linkish" type="button" id="cookie-open">Налаштування cookie</button></span>
+    <span class="mono">© 2026 Зграя</span>
+    <span class="mono">Надмірне вживання алкоголю шкідливе для вашого здоров’я · 18+</span>
+    <span class="legal-r"><button class="mono linkish" type="button" id="cookie-open">Налаштування cookie</button><a class="dev" href="https://ilya-tsvetkov.space/ua/" target="_blank" rel="noopener">Розробка сайтів<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></span>
   </div>
 </footer>
-<div class="cookie" id="cookie" role="region" aria-label="Cookie" hidden>
-  <b>Ми використовуємо cookie</b>
-  <p>Необхідні cookie потрібні для роботи сайту. Аналітичні допомагають нам зробити його кращим.</p>
-  <div class="cookie-btns"><button class="btn fill" data-c="all">Прийняти всі</button><button class="btn on-ink" data-c="necessary">Лише необхідні</button></div>
+
+<!-- ===== COOKIES ===== -->
+<div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Файли cookie" hidden>
+  <div class="cookie-in">
+    <div class="cookie-tx">
+      <b>Файли cookie</b>
+      <p>Ми використовуємо cookie, щоб сайт працював коректно і запам’ятовував ваш вибір мови та підтвердження віку. Аналітичні cookie вмикаються лише з вашої згоди.</p>
+    </div>
+    <div class="cookie-btns">
+      <button class="btn fill" type="button" data-cookie="all">Прийняти всі</button>
+      <button class="btn on-ink" type="button" data-cookie="necessary">Лише необхідні</button>
+    </div>
+  </div>
 </div>
-
-<script>
-{
-const root=document.documentElement,$=id=>document.getElementById(id);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
-const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-
-/* Назва в першому екрані: літери виростають по черзі */
-const h1=$('hero-h1');
-h1.innerHTML=[...h1.textContent].map((c,i)=>`<span style="animation-delay:${i*.06}s">${c===' '?'&nbsp;':c}</span>`).join('');
-document.querySelectorAll('.hero-info>div').forEach((d,i)=>d.style.animationDelay=(.7+i*.1)+'s');
-const startHero=()=>{$('hero').classList.add('go');const v=$('hero-video');if(v&&!reduce){v.play().catch(()=>{})}};
-
-/* Перевірка віку */
-const gate=$('gate'),onPass=[];let ok=root.classList.contains('age-ok');
-document.body.style.overflow=ok?'':'hidden';
-$('gate-yes').onclick=()=>{ss.set('age-ok','1');gate.classList.add('off');document.body.style.overflow='';setTimeout(()=>root.classList.add('age-ok'),1100);onPass.forEach(f=>setTimeout(f,50))};
-$('gate-no-btn').onclick=()=>{$('gate-no').hidden=false};
-if(ok)startHero();else onPass.push(startHero);
-
-/* Cookie */
-const ck=$('cookie');
-const showCk=()=>{ck.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>ck.classList.add('on')))};
-const hideCk=()=>{ck.classList.remove('on');setTimeout(()=>ck.hidden=true,700)};
-ck.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ls.set('cookies',b.dataset.c);hideCk()});
-if(!ls.get('cookies')){ok?setTimeout(showCk,900):onPass.push(()=>setTimeout(showCk,900))}
-$('cookie-open').onclick=showCk;
-
-/* Навігація: прозора над першим екраном, світла далі */
-const nav=$('nav'),hero=$('hero');
-const navState=()=>nav.classList.toggle('solid',hero.getBoundingClientRect().bottom<=64);
-
-/* Мобільне меню */
-const mb=$('menu-btn');
-const setMenu=o=>{root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Закрити':'Меню';document.body.style.overflow=o?'hidden':''};
-mb.onclick=()=>setMenu(!root.classList.contains('menu-open'));
-document.querySelectorAll('#drawer a').forEach(a=>a.onclick=()=>setMenu(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-
-/* Лупа на пляшці */
-const pi=$('prod-img'),lp=$('loupe'),img=pi.querySelector('img');
-lp.style.backgroundImage=`url(${img.src})`;
-pi.addEventListener('mousemove',e=>{const r=img.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,z=2.4;
-  lp.style.left=(x-90)+'px';lp.style.top=(y-90)+'px';lp.style.backgroundSize=`${r.width*z}px ${r.height*z}px`;lp.style.backgroundPosition=`${-x*z+90}px ${-y*z+90}px`});
-
-/* Коктейлі */
-const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg>';
-const cks=[
- {id:'vodka-martini',n:'Vodka Martini',m:'Стір · Коктейльна',abv:'≈ 29 %',d:'Сухий і чистий. Найкраще показує саму горілку.',ing:[['Горілка',60,1],['Сухий вермут',10],['Лід','повна склянка'],['Цедра лимона або оливка','1 шт.']],st:['Охолодіть келих.','Перемішайте горілку з вермутом на льоду 30 секунд.','Процідіть у келих і прикрасьте.']},
- {id:'espresso-martini',n:'Espresso Martini',m:'Шейк · Коктейльна',abv:'≈ 17 %',d:'Кава, горілка і кавовий лікер під густою пінкою.',ing:[['Горілка',50,1],['Свіжий еспресо',30],['Кавовий лікер',20],['Цукровий сироп',10]],st:['Збийте все з льодом у шейкері 15 секунд.','Подвійно процідіть у охолоджений келих.','Прикрасьте трьома кавовими зернами.']},
- {id:'kyiv-mule',n:'Kyiv Mule',m:'Білд · Мідний кухоль',abv:'≈ 9 %',d:'Імбирне пиво, лайм і горілка в мідному кухлі.',ing:[['Горілка',50,1],['Імбирне пиво',120],['Сік лайма',15],['Лід, м\'ята','за смаком']],st:['Наповніть кухоль льодом.','Додайте горілку і сік лайма.','Долийте імбирне пиво, прикрасьте м\'ятою.']},
- {id:'bloody-mary',n:'Bloody Mary',m:'Ролінг · Хайбол',abv:'≈ 11 %',d:'Томатний сік, спеції і лимон. Класика бранчу.',ing:[['Горілка',45,1],['Томатний сік',120],['Сік лимона',15],['Ворчестер, табаско, сіль, перець','за смаком']],st:['Змішайте все в шейкері з льодом.','Переливайте між двома шейкерами кілька разів.','Процідіть у хайбол з льодом, додайте селеру.']}];
-$('ck-grid').innerHTML=cks.map((c,i)=>`<article class="ck rv${i?' d'+i:''}">
- <div class="ck-ph"><img src="img/cocktails/${c.id}.jpg" alt="Коктейль ${c.n}" loading="lazy" width="428" height="534"><span class="ck-abv mono">${c.abv}</span></div>
- <div class="ck-top mono"><span>C-0${i+1}</span><span>${c.m}</span></div>
- <h3>${c.n}</h3><p class="ck-d">${c.d}</p>
- <button class="ck-toggle" aria-expanded="false">Рецепт<i></i></button>
- <div class="ck-recipe"><div class="ck-in"><h4>Інгредієнти</h4><ul class="ck-ing">${c.ing.map(x=>`<li class="${x[2]?'ours':''}"><span>${x[0]}</span><b>${typeof x[1]==='number'?x[1]+' мл':x[1]}</b></li>`).join('')}</ul><h4>Приготування</h4><ol class="ck-steps">${c.st.map(s=>`<li>${s}</li>`).join('')}</ol></div></div>
-</article>`).join('');
-$('ck-grid').addEventListener('click',e=>{const b=e.target.closest('.ck-toggle');if(!b)return;const o=b.closest('.ck').classList.toggle('open');b.setAttribute('aria-expanded',o)});
-$('ck-chips').innerHTML=['Cosmopolitan','Moscow Mule','Screwdriver','White Russian','Black Russian','Sea Breeze','Lemon Drop','Long Island'].map(x=>`<span>${x}</span>`).join('');
-$('ck-all').onclick=e=>{e.preventDefault();$('ck-chips').hidden=!$('ck-chips').hidden};
-
-/* FAQ */
-const faq=[
- ['Чи можна тримати горілку в морозилці?','Так. Горілка міцністю 40 % замерзає приблизно при −27 °C, а побутова морозилка тримає близько −18 °C. Вона стане густішою, але не замерзне.'],
- ['Скільки зберігається відкрита пляшка?','Горілка не псується, але з відкритої пляшки поволі випаровується спирт. Щільно закрита пляшка зберігає міцність і аромат місяцями.'],
- ['Що означає спирт класу «Люкс»?','Це клас ректифікованого спирту з нормованим граничним вмістом домішок, зокрема метанолу. Від класу залежить м\'якість смаку.'],
- ['Чи є в складі цукор або ароматизатори?','Впишіть склад своєї горілки. Наприклад: підготовлена питна вода і етиловий ректифікований спирт, без цукру й ароматизаторів.'],
- ['Як відрізнити оригінальну пляшку?','Перевірте акцизну марку і цілісність ковпачка. Етикетка має бути наклеєна рівно, без бульбашок і зсувів. Опишіть тут захисні елементи своєї пляшки.'],
- ['Як замовити для ресторану або заходу?','Напишіть нам на пошту з розділу «Контакти»: вкажіть місто, обсяг і дату. Ми надішлемо прайс-лист, умови доставки і документи.']];
-$('faq-list').innerHTML=faq.map((q,i)=>`<details class="rv"><summary><span class="mono">Q-0${i+1}</span>${q[0]}<i></i></summary><div class="ans"><p>${q[1]}</p></div></details>`).join('');
-
-/* Копіювання пошти */
-$('copy').onclick=()=>{const t=$('mail').textContent,b=$('copy');
-  const done=m=>{b.textContent=m;setTimeout(()=>b.textContent='Скопіювати',2200)};
-  navigator.clipboard?navigator.clipboard.writeText(t).then(()=>done('Скопійовано'),()=>done('Виділіть і скопіюйте')):done('Виділіть і скопіюйте')};
-
-/* Поява елементів */
-const els=document.querySelectorAll('.rv,.sh');
-if('IntersectionObserver' in window&&!reduce){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
-  els.forEach(el=>io.observe(el));
-}else els.forEach(el=>el.classList.add('in'));
-
-/* Маніфест: слова підсвічуються під час прокрутки */
-const man=$('man-text'),words=[];
-const nodes=[...man.childNodes];man.innerHTML='';
-nodes.forEach(n=>{const hl=n.nodeType===1;n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;
-  if(/^\s+$/.test(t)){man.appendChild(document.createTextNode(t));return}
-  const s=document.createElement('span');s.className='w'+(hl?' hl':'');s.textContent=t;man.appendChild(s);words.push(s)})});
-const scrub=()=>{if(reduce){words.forEach(w=>w.classList.add('on'));return}
-  const r=man.getBoundingClientRect(),vh=innerHeight,p=(vh*.85-r.top)/(r.height+vh*.35),n=Math.round(Math.min(1,Math.max(0,p))*words.length);
-  words.forEach((w,i)=>w.classList.toggle('on',i<n))};
-
-/* Виробництво: закріплений блок з горизонтальною прокруткою */
-const proc=$('process'),track=$('proc-track'),fill=$('proc-fill'),count=$('proc-count'),steps=[...track.querySelectorAll('.pstep')];let dist=0;
-const pad=n=>(n<10?'0':'')+n;
-const moveProc=()=>{if(reduce)return;const r=proc.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,dist)));
-  track.style.transform=`translate3d(${-p*dist}px,0,0)`;fill.style.transform=`scaleX(${p})`;
-  let a=0;steps.forEach((c,k)=>{if(c.getBoundingClientRect().left<innerWidth*.5)a=k});if(p>=.995)a=steps.length-1;
-  count.textContent=pad(a+1)+' / '+pad(steps.length)};
-const sizeProc=()=>{if(reduce)return;proc.classList.add('pin');dist=Math.max(0,track.scrollWidth-innerWidth);proc.style.height=(innerHeight+dist)+'px';moveProc()};
-sizeProc();
-
-/* Цикл прокрутки */
-let tick=false;
-addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;scrub();moveProc();navState()})},{passive:true});
-addEventListener('resize',()=>{sizeProc();scrub();navState()});
-addEventListener('load',sizeProc);
-navState();scrub();
-}
-</script>
+<script src="js/main.js?v=2611272215"></script>
 </body>
 </html>
