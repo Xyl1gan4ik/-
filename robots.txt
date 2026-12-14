@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zgraya.vodka/sitemap.xml
+Sitemap: https://zgraya-seven.vercel.app/sitemap.xml
