@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Шаблон сайту горілки</title>
+<title>Зграя</title>
 <meta name="claude:search" content="Шаблон односторінкового сайту преміальної горілки українською без бренду. Розділений екран перевірки віку 18+, темний перший екран із назвою, що виростає по літерах, технічний паспорт, маніфест зі словами, що підсвічуються під час прокрутки, горизонтальна прокрутка етапів виробництва, коктейлі, партнерам, FAQ, контакти і банер cookie. Швейцарський типографічний стиль: сірий папір, темно-зелений, великі цифри, тонкі лінії.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +65,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:
 </style>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h">
   <div class="gate-l">
-    <div class="gate-top mono"><span class="brand">НАЗВА</span><span>Преміум горілка</span></div>
+    <div class="gate-top mono"><span class="brand">ЗГРАЯ</span><span>Преміум горілка</span></div>
     <div class="age" aria-hidden="true">18+</div>
   </div>
   <div class="gate-r">
@@ -136,11 +136,11 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:
 <section class="hero" id="hero" aria-label="Перший екран">
   <div class="hero-media">
     <!-- Своє відео: розкоментуйте рядок нижче і покладіть файл у videos/hero.mp4 -->
-    <!-- <video id="hero-video" muted playsinline preload="auto" poster="img/hero-poster.jpg"><source src="videos/hero.mp4" type="video/mp4"></video> -->
+    <video id="hero-video" muted playsinline preload="auto" poster="img/hero-poster.jpg"><source src="hero-poster.mp4" type="hero-poster/mp4"></video>
     <img src="img/hero-poster.jpg" alt="" width="1920" height="1080">
   </div>
   <div class="hero-top g"><span class="mono">Преміум горілка<br>Україна</span><span class="mono">Тут слоган бренду: коротко про те, що вас об'єднує.</span></div>
-  <div class="hero-title g"><h1 id="hero-h1" aria-label="НАЗВА">НАЗВА</h1></div>
+  <div class="hero-title g"><h1 id="hero-h1" aria-label="НАЗВА">ЗГРАЯ</h1></div>
   <div class="hero-info g">
     <div><span class="mono">Категорія</span><b>Преміум горілка</b></div>
     <div><span class="mono">Міцність</span><b>40% об.</b></div>
@@ -176,7 +176,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:
     <figure class="prod-img rv" id="prod-img">
       <img src="img/bottle.svg" alt="Пляшка горілки" width="817" height="1300">
       <span class="loupe" id="loupe" aria-hidden="true"></span>
-      <figcaption class="mono"><span class="brand">НАЗВА</span> Premium · 0,5 л · 0,7 л</figcaption>
+      <figcaption class="mono"><span class="brand">ЗГРАЯ</span> Premium · 0,5 л · 0,7 л</figcaption>
     </figure>
     <div class="prod-data">
       <div class="rv d1">
@@ -395,14 +395,14 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:
   <div class="g">
     <h2 class="contact-h rv">Ваш заклик до дії тут</h2>
     <div class="contact-row">
-      <div class="rv"><span class="mono">Пошта</span><span class="v" id="mail">info@example.com</span><button class="copy" type="button" id="copy">Скопіювати</button></div>
-      <div class="rv d1"><span class="mono">Сайт</span><span class="v">example.com</span></div>
+      <div class="rv"><span class="mono">Пошта</span><span class="v" id="mail">info@zgraya.vodka</span><button class="copy" type="button" id="copy">Скопіювати</button></div>
+      <div class="rv d1"><span class="mono">Сайт</span><span class="v">https://zgraya-seven.vercel.app</span></div>
       <div class="rv d2"><span class="mono">Відповідь</span><span class="v">Протягом одного робочого дня</span></div>
     </div>
   </div>
-  <div class="wordmark brand" aria-hidden="true">НАЗВА</div>
+  <div class="wordmark brand" aria-hidden="true">ЗГРАЯ</div>
   <div class="legal g">
-    <span class="mono">© 2026 <span class="brand">НАЗВА</span></span>
+    <span class="mono">© 2026 <span class="brand">ЗГРАЯ</span></span>
     <span class="mono">Надмірне вживання алкоголю шкідливе для вашого здоров'я · 18+</span>
     <span class="legal-r"><button class="mono linkish" type="button" id="cookie-open">Налаштування cookie</button></span>
   </div>
