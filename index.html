@@ -135,9 +135,8 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:
 </style>
 <section class="hero" id="hero" aria-label="Перший екран">
   <div class="hero-media">
-    <!-- Своє відео: розкоментуйте рядок нижче і покладіть файл у videos/hero.mp4 -->
-        <!-- Відео першого екрана: замініть файл videos/hero.mp4 на своє (MP4, H.264, без звуку) -->
-    <video id="hero-video" muted playsinline preload="auto" aria-hidden="true"><source src="videos/hero.mp4" type="video/mp4"></video>
+    <!-- Відео першого екрана: img/videos/hero.mp4 (MP4, H.264, без звуку) -->
+    <video id="hero-video" muted playsinline preload="auto" aria-hidden="true"><source src="img/videos/hero.mp4" type="video/mp4"></video>
   </div>
   <div class="hero-top g"><span class="mono">Преміум горілка<br>Україна</span><span class="mono">Тут слоган бренду: коротко про те, що вас об'єднує.</span></div>
   <div class="hero-title g"><h1 id="hero-h1" aria-label="НАЗВА">ЗГРАЯ</h1></div>
@@ -382,6 +381,10 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:
 .legal{row-gap:10px;border-top:1px solid var(--rule);padding-top:16px;color:var(--grey)}
 .legal>.mono:first-child{grid-column:1/4}.legal>.mono:nth-child(2){grid-column:4/10}.legal-r{grid-column:10/13;justify-self:end;display:flex;gap:18px}
 .linkish{background:none;border:0;padding:0;cursor:pointer;color:inherit;text-decoration:underline}
+.legal-r{align-items:center;flex-wrap:wrap}
+.dev{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--rule);padding:6px 0 2px;transition:color .3s var(--ease),border-color .3s var(--ease)}
+.dev svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+.dev:hover{color:var(--green-2);border-color:var(--green-2)}.dev:hover svg{transform:translate(2px,-2px)}
 @media(max-width:760px){.contact-h,.contact-row{grid-column:1/13}.contact-row{grid-template-columns:1fr}.legal>*{grid-column:1/13!important;justify-self:start!important}}
 /* cookie */
 .cookie{position:fixed;left:var(--gut);right:var(--gut);bottom:var(--gut);z-index:80;max-width:620px;background:var(--ink);color:var(--paper);padding:22px;transform:translateY(130%);transition:transform .7s var(--ease)}
@@ -404,7 +407,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:
   <div class="legal g">
     <span class="mono">© 2026 <span class="brand">ЗГРАЯ</span></span>
     <span class="mono">Надмірне вживання алкоголю шкідливе для вашого здоров'я · 18+</span>
-    <span class="legal-r"><button class="mono linkish" type="button" id="cookie-open">Налаштування cookie</button></span>
+    <span class="legal-r"><button class="mono linkish" type="button" id="cookie-open">Налаштування cookie</button><a class="dev" href="https://example.com" target="_blank" rel="noopener">Розробка сайтів<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></span>
   </div>
 </footer>
 <div class="cookie" id="cookie" role="region" aria-label="Cookie" hidden>
